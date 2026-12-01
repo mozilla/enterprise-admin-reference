@@ -33,8 +33,11 @@ Unless you lock this policy, changes the user already has in place will take eff
 > [!NOTE]
 > You must specify `HTTPProxy`, `SSLProxy` and `SOCKSProxy` as a host name and port without a [scheme](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes), for example `proxy.example.com:8080`.
 >
-> Always include the proxy's port.
-> Port `443` isn't valid this policy: if your proxy listens on port `443`, use a PAC file instead.
+> Always include the proxy's port; missing ports are reported on `about:policies#errors`.
+> Write an IPv6 address in brackets, for example `[2001:db8::1]:8080`.
+>
+> Before Firefox 163, IPv6 addresses weren't supported and port `443` is ignored.
+> For older Firefox versions that don't support IPV6 or port `443`, you can use a PAC file instead.
 
 ## Examples
 
