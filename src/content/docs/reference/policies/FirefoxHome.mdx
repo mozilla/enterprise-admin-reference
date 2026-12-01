@@ -16,7 +16,7 @@ Each key named after a Firefox Home section is a Boolean that shows or hides tha
   It follows `Locked` like the other keys.
 - `Blocked`: A list of widget IDs to turn off individually.
   Blocked widgets are always locked, whether or not `Locked` is set.
-  The IDs are `clocks`, `crossword`, `focusTimer`, `lists`, `pictureOfTheDay`, `privacy`, `recentSearches`, `sportsWidget`, `stocks`, and `weather`.
+  The IDs are `clocks`, `crossword`, `focusTimer`, `lists`, `pictureOfTheDay`, `privacy`, `recentSearches`, and `weather`.
   An invalid widget ID is ignored.
 
 ## Examples
@@ -43,7 +43,7 @@ Sponsored content is disabled in Firefox Enterprise, so this is only relevant fo
 
 ### Turning off specific widgets
 
-This example turns off the sports, stocks and crossword widgets and leaves the other widgets for users to configure.
+This example turns off the crossword and recent searches widgets and leaves the other widgets for users to configure.
 Widgets listed in `Blocked` are always disabled and locked, so you don't need `Locked` here:
 
 ```json
@@ -51,7 +51,7 @@ Widgets listed in `Blocked` are always disabled and locked, so you don't need `L
   "policies": {
     "FirefoxHome": {
       "Widgets": {
-        "Blocked": ["sportsWidget", "stocks", "crossword"]
+        "Blocked": ["crossword", "recentSearches"]
       }
     }
   }
