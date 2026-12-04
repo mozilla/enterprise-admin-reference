@@ -1,20 +1,22 @@
 ---
 title: "Permissions"
-description: "Set permissions associated with camera, microphone, location, notifications, autoplay, and virtual reality."
+description: "Set permissions associated with camera, microphone, location, notifications, autoplay, virtual reality, screen sharing, and reading the clipboard."
 category: "Content settings"
 ---
 
-Set permissions associated with camera, microphone, location, notifications, autoplay, and virtual reality.
+Set permissions associated with camera, microphone, location, notifications, autoplay, virtual reality, screen sharing, and reading the clipboard.
 Because these are [origins](https://developer.mozilla.org/en-US/docs/Glossary/Origin), not domains, entries with unique ports must be specified separately.
 This explicitly means that it is not possible to add wildcards. See examples below.
 
 ## Values
 
-- `Allow` is a list of origins where the feature is allowed.
-- `Block` is a list of origins where the feature is not allowed.
-- `BlockNewRequests` determines whether or not new requests can be made for the feature.
-- `Locked` prevents the user from changing preferences for the feature.
-- `Default` specifies the default value for Autoplay.
+Depending on the permission type, these options are available:
+
+- `Allow`: a list of origins where the feature is allowed.
+- `Block`: a list of origins where the feature is not allowed.
+- `BlockNewRequests`: determines whether or not new requests can be made for the feature.
+- `Locked`: prevents the user from changing preferences for the feature.
+- `Default`: specifies the default value for Autoplay.
 
 ## Examples
 
@@ -23,7 +25,7 @@ This explicitly means that it is not possible to add wildcards. See examples bel
 ### Allowing the camera and microphone on certain sites
 
 This example blocks all sites from asking to use the camera or microphone.
-[Origins](https://developer.mozilla.org/en-US/docs/Glossary/Origin) in `Allow` can still use them, and Firefox doesn't prompt the user on those origins.
+Origins in `Allow` can still use them, and Firefox doesn't prompt the user on those origins.
 Firefox matches each entry, so you must list each origin the service uses, including subdomains.
 
 Setting `Locked` stops users from disabling this via the **Block new requests** setting:
@@ -48,6 +50,28 @@ Setting `Locked` stops users from disabling this via the **Block new requests** 
 ```
 
 To allow screen sharing, add a `ScreenShare` entry.
+
+### Letting sites read the clipboard without a prompt
+
+When a site reads the clipboard with the [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API), Firefox normally asks the user to choose **Paste** first.
+Add an origin to `Clipboard.Allow` to let it read without that prompt.
+Users can't grant this permission themselves, so the policy is the only way to set it.
+
+```json
+{
+  "policies": {
+    "Permissions": {
+      "Clipboard": {
+        "Allow": ["https://app.example.com"]
+      }
+    }
+  }
+}
+```
+
+Add an origin to `Clipboard.Block` to deny those reads without showing the prompt.
+Set `BlockNewRequests` to `true` to deny them by default for every origin that isn't in `Allow`.
+Sites can still read clipboard data copied from the same origin, and users can still paste into the page.
 
 ### Blocking autoplay for audio and video
 
@@ -108,6 +132,11 @@ Software\Policies\Mozilla\Firefox\Permissions\ScreenShare\Allow\2 = "https://exa
 Software\Policies\Mozilla\Firefox\Permissions\ScreenShare\Block\1 = "https://example.edu"
 Software\Policies\Mozilla\Firefox\Permissions\ScreenShare\BlockNewRequests = 0x1 | 0x0
 Software\Policies\Mozilla\Firefox\Permissions\ScreenShare\Locked = 0x1 | 0x0
+Software\Policies\Mozilla\Firefox\Permissions\Clipboard\Allow\1 = "https://example.org"
+Software\Policies\Mozilla\Firefox\Permissions\Clipboard\Allow\2 = "https://example.com"
+Software\Policies\Mozilla\Firefox\Permissions\Clipboard\Block\1 = "https://example.edu"
+Software\Policies\Mozilla\Firefox\Permissions\Clipboard\BlockNewRequests = 0x1 | 0x0
+Software\Policies\Mozilla\Firefox\Permissions\Clipboard\Locked = 0x1 | 0x0
 ```
 
 ## macOS
@@ -222,6 +251,21 @@ Software\Policies\Mozilla\Firefox\Permissions\ScreenShare\Locked = 0x1 | 0x0
       <key>Locked</key>
       <true/> | <false/>
     </dict>
+    <key>Clipboard</key>
+    <dict>
+      <key>Allow</key>
+      <array>
+        <string>https://example.org</string>
+      </array>
+      <key>Block</key>
+      <array>
+        <string>https://example.edu</string>
+      </array>
+      <key>BlockNewRequests</key>
+      <true/> | <false/>
+      <key>Locked</key>
+      <true/> | <false/>
+    </dict>
   </dict>
 </dict>
 ```
@@ -231,7 +275,7 @@ Software\Policies\Mozilla\Firefox\Permissions\ScreenShare\Locked = 0x1 | 0x0
 <PolicyCompat policy="Permissions" />
 
 **CCK2 Equivalent:** N/A\
-**Preferences Affected:** `permissions.default.camera`, `permissions.default.microphone`, `permissions.default.geo`, `permissions.default.desktop-notification`, `media.autoplay.default`, `permissions.default.xr`, `permissions.default.screen`
+**Preferences Affected:** `permissions.default.camera`, `permissions.default.microphone`, `permissions.default.geo`, `permissions.default.desktop-notification`, `media.autoplay.default`, `permissions.default.xr`, `permissions.default.screen`, `permissions.default.clipboard-read`
 
 ## See also
 
