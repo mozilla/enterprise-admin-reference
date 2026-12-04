@@ -10,7 +10,7 @@ This explicitly means that it is not possible to add wildcards. See examples bel
 
 ## Values
 
-For each of the permission types, the following options are available:
+Depending on the permission type, these options are available:
 
 - `Allow`: a list of origins where the feature is allowed.
 - `Block`: a list of origins where the feature is not allowed.
@@ -53,8 +53,8 @@ To allow screen sharing, add a `ScreenShare` entry.
 
 ### Letting sites read the clipboard without a prompt
 
-When a site reads the clipboard with the [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API), Firefox shows a **Paste** menu that the user must click before the site gets the data.
-Origins in `Clipboard.Allow` read the clipboard without this prompt.
+When a site reads the clipboard with the [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API), Firefox normally asks the user to choose **Paste** first.
+Add an origin to `Clipboard.Allow` to let it read without that prompt.
 Users can't grant this permission themselves, so the policy is the only way to set it.
 
 ```json
@@ -69,9 +69,9 @@ Users can't grant this permission themselves, so the policy is the only way to s
 }
 ```
 
-Origins in `Block` can't read the clipboard, and Firefox doesn't show the prompt.
-`BlockNewRequests` applies this to every origin that isn't in `Allow`.
-In both cases, a site can still read data that it copied to the clipboard itself.
+Add an origin to `Clipboard.Block` to deny those reads without showing the prompt.
+Set `BlockNewRequests` to `true` to deny them by default for every origin that isn't in `Allow`.
+Sites can still read clipboard data copied from the same origin, and users can still paste into the page.
 
 ### Blocking autoplay for audio and video
 
