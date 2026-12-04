@@ -3,6 +3,39 @@
 
 # Firefox release notes for enterprise admins
 
+## 162 - 2026-12-08
+
+_Upcoming, not yet released._
+
+These changes apply to Firefox 162 and Firefox Enterprise 162 unless explicitly stated.
+Firefox ESR 153.9.0 ships the same day with no policy changes.
+Firefox ESR 153 is the current ESR.
+
+### Changes
+
+- [`AIControls`](/reference/policies/aicontrols/): Added `CustomWidgets` to control AI-generated custom widgets created in Widget Studio. ([bug 2081015](https://bugzil.la/2081015))
+- [`Containers`](/reference/policies/containers/): Added the `robot` icon. ([bug 2074485](https://bugzil.la/2074485))
+- In Firefox Enterprise, Smart Window is now always blocked, so users can't turn it on.
+  The `SmartWindow` option of [`AIControls`](/reference/policies/aicontrols/) is no longer needed.
+  Firefox Enterprise only. ([bug 2073100](https://bugzil.la/2073100))
+
+### Fixes
+
+- [`PasswordManagerEnabled`](/reference/policies/passwordmanagerenabled/): Setting it to `false` left Manage Passwords still visible in the context menu of login fields. ([bug 1906916](https://bugzil.la/1906916))
+- [`AIChatbot`](/reference/policies/aichatbot/): `Mistral Vibe` under `Providers.BuiltIn` was ignored, so the provider couldn't be configured after it was renamed from `Le Chat Mistral` in Firefox 155.
+  Firefox Enterprise only. ([bug 2090015](https://bugzil.la/2090015))
+- [`DataLossPrevention`](/reference/policies/datalossprevention/): The built-in DLP agent failed to analyze files and pasted text larger than about 256 MiB.
+  The limit is now 1984 MiB, and larger content gets the `FallbackResult`.
+  Firefox Enterprise only. ([bug 2088299](https://bugzil.la/2088299))
+- [`Proxy`](/reference/policies/proxy/): The browser's connection to the Admin Console ignored the configured proxy and always connected directly, which broke it on networks that require a proxy.
+  Firefox Enterprise only. ([bug 2101204](https://bugzil.la/2101204))
+- [`SecurityDevices`](/reference/policies/securitydevices/) and [`Certificates`](/reference/policies/certificates/): The browser closed right after sign-in when the Admin Console was only reachable with a certificate added by one of these policies.
+  Firefox Enterprise only. ([bug 2027006](https://bugzil.la/2027006))
+
+### Notes
+
+- Firefox 163 is expected on 12 January 2027, five weeks after this release instead of the usual two.
+
 ## 161 - 2026-11-24
 
 These changes apply to Firefox 161, Firefox ESR 153.8.0 and Firefox Enterprise 161 unless explicitly stated.
