@@ -13,7 +13,9 @@ Firefox ESR 153 is the current ESR.
 
 ### Changes
 
-- [`AIControls`](/reference/policies/aicontrols/): Added `CustomWidgets` to control AI-generated custom widgets created in Widget Studio. ([bug 2081015](https://bugzil.la/2081015))
+- [`AIControls`](/reference/policies/aicontrols/): Added `CustomWidgets` to control AI-generated custom widgets created in Widget Studio.
+  The feature appears in Settings > Firefox Labs, but only closed beta participants can use it.
+  ([bug 2081015](https://bugzil.la/2081015))
 - [`Containers`](/reference/policies/containers/): Added the `robot` icon. ([bug 2074485](https://bugzil.la/2074485))
 - In Firefox Enterprise, Smart Window is now always blocked, so users can't turn it on.
   The `SmartWindow` option of [`AIControls`](/reference/policies/aicontrols/) is no longer needed.
