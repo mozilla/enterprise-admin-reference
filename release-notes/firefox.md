@@ -5,8 +5,6 @@
 
 ## 162 - 2026-12-08
 
-_Upcoming, not yet released._
-
 These changes apply to Firefox 162 and Firefox Enterprise 162 unless explicitly stated.
 Firefox ESR 153.9.0 ships the same day with no policy changes.
 Firefox ESR 153 is the current ESR.
