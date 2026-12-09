@@ -15,7 +15,7 @@
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
     "@astrojs/markdown-remark": "^7.3.10",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "astro-breadcrumbs": "^3.4.2",
     "sharp": "^0.35.6",
     "starlight-changelogs": "^0.7.2",
