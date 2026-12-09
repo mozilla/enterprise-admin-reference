@@ -27,6 +27,7 @@ const MISSING_UPSTREAM = new Set([
   "AccessConnector",
   "AIChatbot",
   "ClearOnShutdown",
+  "CompressionDictionaryTransportEnabled",
   "CrashReportsSubmit",
   "DisableAccounts",
   "RelaunchRequired",

@@ -1,0 +1,50 @@
+---
+title: "CompressionDictionaryTransportEnabled"
+description: "Enable or disable HTTP compression dictionaries."
+category: "Network security"
+---
+
+Enable or disable [HTTP compression dictionaries](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport) and the `dcb` and `dcz` content encodings (Brotli and ZStandard).
+These let a server compress HTTP responses using a resource Firefox has already downloaded as a compression dictionary, such as an earlier version of a script.
+
+Set this policy to `true` if your network can handle dictionary-compressed responses correctly, so Firefox also uses dictionaries on connections that do not chain to a built-in root.
+Set it to `false` if dictionary-compressed responses cause failures on your network due to proxies or intermediaries which do not support the content encodings, for example.
+
+> [!NOTE]
+> Dictionaries stored before a device moves behind a TLS inspection proxy are still offered until they expire or are replaced.
+
+## Values
+
+- Set to `true` to enable compression dictionaries, including on connections that do not chain to a built-in root, and lock the settings.
+- Set to `false` to disable compression dictionaries, and lock the setting.
+
+## Examples
+
+<PolicyExample policy="CompressionDictionaryTransportEnabled" />
+
+## Windows (GPO)
+
+```
+Software\Policies\Mozilla\Firefox\CompressionDictionaryTransportEnabled = 0x1 | 0x0
+```
+
+## macOS
+
+```xml
+<dict>
+  <key>CompressionDictionaryTransportEnabled</key>
+  <true/> | <false/>
+</dict>
+```
+
+## Compatibility
+
+<PolicyCompat policy="CompressionDictionaryTransportEnabled" />
+
+**CCK2 Equivalent:** N/A\
+**Preferences Affected:** `network.http.dictionaries.enable`, `network.http.dictionaries.require_built_in_root` (`true` only)
+
+## See also
+
+- [`Certificates`](/reference/policies/certificates/) policy, which can make Firefox trust enterprise roots from the operating system certificate store.
+- [Compression Dictionary Transport](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport) guide on MDN.
