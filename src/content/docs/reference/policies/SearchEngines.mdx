@@ -25,6 +25,9 @@ Configure search engines in Firefox.
 - `Default` (string): set the default search engine by name.
 - `PreventInstalls` (boolean): prevent installing search engines from webpages.
 - `Remove` (array of strings): hide built-in search engines by name.
+- `RemoveAll` (boolean): hide every built-in search engine except those named in `Add`.
+  Firefox ignores `RemoveAll` unless at least one engine from `Add` installs successfully, so users are never left without a search engine.
+  Search engines that users added themselves are not affected.
 
 ## Examples
 
@@ -71,6 +74,7 @@ Software\Policies\Mozilla\Firefox\SearchEngines\Add\1\PostData = "name=value&q={
 Software\Policies\Mozilla\Firefox\SearchEngines\Default = NAME_OF_SEARCH_ENGINE
 Software\Policies\Mozilla\Firefox\SearchEngines\PreventInstalls = 0x1 | 0x0
 Software\Policies\Mozilla\Firefox\SearchEngines\Remove\1 = NAME_OF_SEARCH_ENGINE
+Software\Policies\Mozilla\Firefox\SearchEngines\RemoveAll = 0x1 | 0x0
 ```
 
 ## macOS
@@ -108,6 +112,8 @@ Software\Policies\Mozilla\Firefox\SearchEngines\Remove\1 = NAME_OF_SEARCH_ENGINE
     <array>
       <string>NAME_OF_SEARCH_ENGINE</string>
     </array>
+    <key>RemoveAll</key>
+    <true/> | <false/>
   </dict>
 </dict>
 ```
