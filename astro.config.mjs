@@ -7,6 +7,7 @@ import starlightLinksValidator from "starlight-links-validator";
 import { unified } from "@astrojs/markdown-remark";
 import remarkAutoImportPolicyComponents from "./src/plugins/auto-import-policy-components.mjs";
 import remarkInjectOmaUri from "./src/plugins/inject-oma-uri.mjs";
+import slashlessCopies from "./src/plugins/slashless-copies.mjs";
 
 export const locales = {
   root: { label: "English", lang: "en" },
@@ -41,6 +42,7 @@ export default defineConfig({
     }),
   },
   integrations: [
+    slashlessCopies(),
     starlight({
       components: {
         PageTitle: "./src/components/PageTitleWithBreadcrumbs.astro",
