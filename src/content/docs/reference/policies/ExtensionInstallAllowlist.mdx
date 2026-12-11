@@ -1,0 +1,95 @@
+---
+title: "ExtensionInstallAllowlist"
+description: "Allow specific extensions to be installed when all extensions are blocked."
+category: "Extensions"
+---
+
+Allow users to install specific extensions when all other extensions are blocked.
+This policy is based on the [Chrome policy](https://chromeenterprise.google/policies/#ExtensionInstallAllowlist) of the same name.
+
+This policy only has an effect when all extensions are blocked, either with `*` in [`ExtensionInstallBlocklist`](/reference/policies/extensioninstallblocklist/) or with `"installation_mode": "blocked"` in the [`ExtensionSettings`](/reference/policies/extensionsettings/) `*` entry.
+Users can install, disable, and remove extensions in this list.
+To install an extension automatically and prevent users from removing it, use [`ExtensionInstallForcelist`](/reference/policies/extensioninstallforcelist/) instead.
+
+This policy is a shorter way of setting `"installation_mode": "allowed"` in `ExtensionSettings`.
+
+## Values
+
+`ExtensionInstallAllowlist` expects a list of extension IDs.
+A `*` entry is ignored.
+
+To obtain an extension ID, navigate to an extension's listing page on https://addons.mozilla.org, and click **Copy add-on ID** in the "More information" section.
+For locally-installed extensions, go to `about:support` and in the "Add-ons" section, you will find the IDs of all installed extensions.
+
+> [!NOTE]
+> Firefox extension IDs are different from Chrome extension IDs, so you can't reuse a list from a Chrome policy.
+> If the extension ID is a UUID (e.g., `{12345678-1234-1234-1234-1234567890ab}`), you must include curly braces around the ID.
+
+### Interaction with other extension policies
+
+Firefox combines this policy, `ExtensionInstallBlocklist`, `ExtensionInstallForcelist`, and `ExtensionSettings` into a single set of extension settings:
+
+- An extension in both this policy and `ExtensionInstallBlocklist` is blocked.
+- An extension in both this policy and `ExtensionInstallForcelist` is force installed.
+- An `ExtensionSettings` entry for the same extension takes precedence, one field at a time.
+  For example, an entry that sets `"installation_mode": "blocked"` blocks the extension, but an entry that only sets `private_browsing` leaves it allowed.
+
+> [!WARNING]
+> Each extension in this list is treated like an extension with its own `ExtensionSettings` entry, so settings in the `ExtensionSettings` `*` entry don't apply to it.
+> For example, an allowlisted extension can be installed even if it requests a permission listed in the `*` entry's `blocked_permissions`, or its type isn't in `allowed_types`.
+> To keep those restrictions, repeat them in an `ExtensionSettings` entry for the extension.
+> See [Default extension settings](/reference/policies/extensionsettings/#default-extension-settings-) for details.
+
+`about:policies` shows the policies as you configured them, not the combined settings.
+
+## Examples
+
+<PolicyExample policy="ExtensionInstallAllowlist" />
+
+### Allowing only specific extensions
+
+This configuration blocks all extensions except uBlock Origin and Bitwarden, which users can choose to install:
+
+```json
+{
+  "policies": {
+    "ExtensionInstallBlocklist": ["*"],
+    "ExtensionInstallAllowlist": [
+      "uBlock0@raymondhill.net",
+      "{446900e4-71c2-419f-a6a7-df9c091e268b}"
+    ]
+  }
+}
+```
+
+## Windows (GPO)
+
+```
+Software\Policies\Mozilla\Firefox\ExtensionInstallAllowlist\1 = "uBlock0@raymondhill.net"
+Software\Policies\Mozilla\Firefox\ExtensionInstallAllowlist\2 = "{446900e4-71c2-419f-a6a7-df9c091e268b}"
+```
+
+## macOS
+
+```xml
+<dict>
+  <key>ExtensionInstallAllowlist</key>
+  <array>
+    <string>uBlock0@raymondhill.net</string>
+    <string>{446900e4-71c2-419f-a6a7-df9c091e268b}</string>
+  </array>
+</dict>
+```
+
+## Compatibility
+
+<PolicyCompat policy="ExtensionInstallAllowlist" />
+
+**CCK2 Equivalent:** N/A\
+**Preferences Affected:** N/A
+
+## See also
+
+- [`ExtensionInstallBlocklist`](/reference/policies/extensioninstallblocklist/) policy, to block extensions.
+- [`ExtensionInstallForcelist`](/reference/policies/extensioninstallforcelist/) policy, to force install extensions.
+- [`ExtensionSettings`](/reference/policies/extensionsettings/) policy, to manage all aspects of extensions.
