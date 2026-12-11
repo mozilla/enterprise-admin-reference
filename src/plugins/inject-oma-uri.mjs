@@ -30,6 +30,9 @@ const MISSING_UPSTREAM = new Set([
   "CompressionDictionaryTransportEnabled",
   "CrashReportsSubmit",
   "DisableAccounts",
+  "ExtensionInstallAllowlist",
+  "ExtensionInstallBlocklist",
+  "ExtensionInstallForcelist",
   "RelaunchRequired",
   "Sync",
 ]);
