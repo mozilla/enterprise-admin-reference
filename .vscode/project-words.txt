@@ -26,6 +26,7 @@ Entra
 EntraSSO
 extensions.formautofill
 Flathub
+Forcelist
 Français
 ftpproxy
 globalprivacycontrol

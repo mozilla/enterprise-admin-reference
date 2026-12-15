@@ -1,0 +1,98 @@
+---
+title: "ExtensionInstallForcelist"
+description: "Install extensions automatically and prevent users from disabling or removing them."
+category: "Extensions"
+---
+
+Install extensions automatically and prevent users from disabling or removing them.
+Firefox keeps force-installed extensions updated automatically.
+This policy is based on the [Chrome policy](https://chromeenterprise.google/policies/#ExtensionInstallForcelist) of the same name.
+
+Extensions in this list are installed even if [`ExtensionInstallBlocklist`](/reference/policies/extensioninstallblocklist/) lists them or contains `*`.
+
+This policy is a shorter way of setting `"installation_mode": "force_installed"` in [`ExtensionSettings`](/reference/policies/extensionsettings/).
+Use `ExtensionSettings` when you need more control, such as disabling updates, enabling the extension in private browsing, or placing its icon in the toolbar.
+
+## Values
+
+`ExtensionInstallForcelist` expects a list of entries, each in one of these forms:
+
+- `<extension ID>`: Firefox installs the latest version of the extension from [addons.mozilla.org](https://addons.mozilla.org).
+- `<extension ID>;<URL>`: Firefox installs the extension from the URL instead.
+  - A URL whose path ends in `.xpi` is used to download the extension file, like `install_url` in `ExtensionSettings`.
+  - Any other URL is used as an [update manifest](https://extensionworkshop.com/documentation/manage/updating-your-extension/), like `update_url` in `ExtensionSettings`.
+    Firefox installs the extension from the manifest and checks it for updates.
+
+If Firefox can't use the URL in an entry, it ignores that entry and reports an error in `about:policies`.
+It doesn't fall back to installing the extension from addons.mozilla.org.
+
+To obtain an extension ID, navigate to an extension's listing page on https://addons.mozilla.org, and click **Copy add-on ID** in the "More information" section.
+For locally-installed extensions, go to `about:support` and in the "Add-ons" section, you will find the IDs of all installed extensions.
+
+> [!NOTE]
+> Firefox extension IDs and update manifests are different from Chrome's, so you can't reuse a list from a Chrome policy.
+> Chrome Web Store update URLs, such as `https://clients2.google.com/service/update2/crx`, don't work in Firefox.
+> If the extension ID is a UUID (e.g., `{12345678-1234-1234-1234-1234567890ab}`), you must include curly braces around the ID.
+
+### Interaction with other extension policies
+
+Firefox combines this policy, `ExtensionInstallAllowlist`, `ExtensionInstallBlocklist`, and `ExtensionSettings` into a single set of extension settings:
+
+- An extension in this policy is force installed, even if `ExtensionInstallBlocklist` or `ExtensionInstallAllowlist` also lists it.
+- An `ExtensionSettings` entry for the same extension takes precedence, one field at a time.
+  For example, an entry that sets `"installation_mode": "allowed"` stops the extension from being force installed, but an entry that only sets `private_browsing` leaves it force installed.
+- If the `ExtensionSettings` entry sets `install_url` or `update_url`, Firefox ignores the URL in this policy.
+
+Each extension in this list is treated like an extension with its own `ExtensionSettings` entry, so settings in the `ExtensionSettings` `*` entry, such as `blocked_permissions`, don't apply to it.
+See [Default extension settings](/reference/policies/extensionsettings/#default-extension-settings-) for details.
+
+`about:policies` shows the policies as you configured them, not the combined settings.
+
+## Examples
+
+<PolicyExample policy="ExtensionInstallForcelist" />
+
+### Installing an extension and blocking all others
+
+This configuration installs uBlock Origin from addons.mozilla.org and blocks every other extension:
+
+```json
+{
+  "policies": {
+    "ExtensionInstallBlocklist": ["*"],
+    "ExtensionInstallForcelist": ["uBlock0@raymondhill.net"]
+  }
+}
+```
+
+## Windows (GPO)
+
+```
+Software\Policies\Mozilla\Firefox\ExtensionInstallForcelist\1 = "uBlock0@raymondhill.net"
+Software\Policies\Mozilla\Firefox\ExtensionInstallForcelist\2 = "self-hosted@example.com;https://example.com/addon.xpi"
+```
+
+## macOS
+
+```xml
+<dict>
+  <key>ExtensionInstallForcelist</key>
+  <array>
+    <string>uBlock0@raymondhill.net</string>
+    <string>self-hosted@example.com;https://example.com/addon.xpi</string>
+  </array>
+</dict>
+```
+
+## Compatibility
+
+<PolicyCompat policy="ExtensionInstallForcelist" />
+
+**CCK2 Equivalent:** N/A\
+**Preferences Affected:** N/A
+
+## See also
+
+- [`ExtensionInstallAllowlist`](/reference/policies/extensioninstallallowlist/) policy, to let users install specific extensions.
+- [`ExtensionInstallBlocklist`](/reference/policies/extensioninstallblocklist/) policy, to block extensions.
+- [`ExtensionSettings`](/reference/policies/extensionsettings/) policy, to manage all aspects of extensions.
