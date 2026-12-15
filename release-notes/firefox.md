@@ -151,6 +151,9 @@ Firefox ESR 153 is the current ESR.
 - [`AIControls`](/reference/policies/aicontrols/): Added a `SpeechRecognition` option to make on-device speech recognition available or block it, with `Locked` to prevent users from changing it.
   Firefox 157 only. ([bug 1940906](https://bugzil.la/1940906))
 - `about:policies` now shows an error for a policy that only partially applied, naming the entry that failed, instead of listing it as active. ([bug 2067123](https://bugzil.la/2067123))
+- [`SecurityLogging`](/reference/policies/securitylogging/): Security events are not logged by default.
+  An event is logged only if the policy sets `Enabled` to `true` for it.
+  Firefox Enterprise only. ([bug 2067262](https://bugzil.la/2067262))
 
 ### Fixes
 
