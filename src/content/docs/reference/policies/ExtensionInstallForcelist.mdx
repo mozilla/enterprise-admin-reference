@@ -26,13 +26,10 @@ Use `ExtensionSettings` when you need more control, such as disabling updates, e
 If Firefox can't use the URL in an entry, it ignores that entry and reports an error in `about:policies`.
 It doesn't fall back to installing the extension from addons.mozilla.org.
 
-To obtain an extension ID, navigate to an extension's listing page on https://addons.mozilla.org, and click **Copy add-on ID** in the "More information" section.
-For locally-installed extensions, go to `about:support` and in the "Add-ons" section, you will find the IDs of all installed extensions.
-
-> [!NOTE]
-> Firefox extension IDs and update manifests are different from Chrome's, so you can't reuse a list from a Chrome policy.
-> Chrome Web Store update URLs, such as `https://clients2.google.com/service/update2/crx`, don't work in Firefox.
-> If the extension ID is a UUID (e.g., `{12345678-1234-1234-1234-1234567890ab}`), you must include curly braces around the ID.
+<ExtensionInstallIds>
+  Firefox and Chrome use different update manifests.
+  Chrome Web Store update URLs, such as `https://clients2.google.com/service/update2/crx`, don't work in Firefox.
+</ExtensionInstallIds>
 
 ### Interaction with other extension policies
 

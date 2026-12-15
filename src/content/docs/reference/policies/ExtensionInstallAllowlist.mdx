@@ -18,12 +18,7 @@ This policy is a shorter way of setting `"installation_mode": "allowed"` in `Ext
 `ExtensionInstallAllowlist` expects a list of extension IDs.
 A `*` entry is ignored.
 
-To obtain an extension ID, navigate to an extension's listing page on https://addons.mozilla.org, and click **Copy add-on ID** in the "More information" section.
-For locally-installed extensions, go to `about:support` and in the "Add-ons" section, you will find the IDs of all installed extensions.
-
-> [!NOTE]
-> Firefox extension IDs are different from Chrome extension IDs, so you can't reuse a list from a Chrome policy.
-> If the extension ID is a UUID (e.g., `{12345678-1234-1234-1234-1234567890ab}`), you must include curly braces around the ID.
+<ExtensionInstallIds />
 
 ### Interaction with other extension policies
 

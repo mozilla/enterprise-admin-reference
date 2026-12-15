@@ -9,6 +9,13 @@ Images can be added to `src/assets/` and embedded in Markdown with a relative li
 
 Static assets, like favicons, can be placed in the `public/` directory.
 
+### Shared text as snippets
+
+Reusable MDX snippets go in `src/content/snippets/`.
+Check `<ExtensionInstallIds />` for an example of including duplicate instructions.
+Text between the opening and closing tags appears at the end of the note, as in [ExtensionInstallForcelist](src/content/docs/reference/policies/ExtensionInstallForcelist.mdx).
+The [auto-import plugin](src/plugins/auto-import-policy-components.mjs) imports the component on policy pages that use it.
+
 ### Policy examples
 
 Each reference page shows a copy & paste-ready JSON example under `## Examples`.

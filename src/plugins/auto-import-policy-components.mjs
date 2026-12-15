@@ -1,11 +1,11 @@
 /**
- * Auto-import the policy page components (`<PolicyExample />`, `<PolicyCompat />`)
- * into pages under `reference/policies`, so `.mdx` files don't need import lines
+ * Auto-import components used under `reference/policies` so `.mdx` files don't need import lines.
  */
 
 const COMPONENTS = [
   { name: "PolicyExample", source: "/src/components/PolicyExample.astro" },
   { name: "PolicyCompat", source: "/src/components/PolicyCompat.astro" },
+  { name: "ExtensionInstallIds", source: "/src/content/snippets/ExtensionInstallIds.mdx" },
 ];
 
 function makeImportNode({ name, source }) {

@@ -87,6 +87,7 @@ gtag('config', 'G-LMXJXH34WG');`,
           ]
         : [],
       lastUpdated: true,
+      markdown: { processedDirs: ["src/content/snippets"] },
       plugins: [starlightGitHubAlerts(), starlightChangelogs(), starlightLinksValidator()],
       // Gives each generated release note page its own title.
       routeMiddleware: "./src/starlightRouteData.ts",
