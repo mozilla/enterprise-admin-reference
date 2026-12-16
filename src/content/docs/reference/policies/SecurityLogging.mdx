@@ -10,11 +10,11 @@ Each event is configured independently.
 When an event is logged, Firefox records it and submits it in the `enterprise` telemetry ping, which is kept separate from general Firefox telemetry.
 
 Values set by this policy are locked, so users cannot change them.
+The [`Preferences`](/reference/policies/preferences/) policy also can't set the preferences that this policy manages.
 
 ## Values
 
 Each key configures one event.
-Events and settings that are left out of the policy keep their defaults.
 The following event keys are available:
 
 - `AddonInstall`: Recorded when an add-on installation completes. This is the only event with no `UrlLogging` setting.
@@ -29,7 +29,7 @@ The following event keys are available:
 
 All keys accept the following sub-keys:
 
-- `Enabled`: A Boolean. If `true`, the event is recorded. The default is `false`.
+- `Enabled`: A Boolean. The event is recorded if set to `true`. The default is `false`.
 - `UrlLogging`: Controls how much URL information the event records. The default is `full`.
   - `full`: Log complete URLs, including paths and parameters. Any password in the URL is masked.
   - `domain`: Log only URL hostnames.
@@ -39,6 +39,9 @@ All keys accept the following sub-keys:
   - `metadata`: Log only file extensions and MIME types.
   - `none`: Do not log file information.
 
+> [!NOTE]
+> `Enabled` defaults to `false`, so an event is recorded only if the policy explicitly sets `"Enabled": true` for it.
+
 ## Examples
 
 <PolicyExample policy="SecurityLogging" />
@@ -46,8 +49,6 @@ All keys accept the following sub-keys:
 ## Compatibility
 
 <PolicyCompat policy="SecurityLogging" />
-
-As of version 157, `SecurityLogging` events defaults to `false`, meaning `Enabled` must be explicitly set to `true` for the relevant telemetry to be sent.
 
 **CCK2 Equivalent:** N/A\
 **Preferences Affected:** `browser.download.enterprise.telemetry.enabled`, `browser.download.enterprise.telemetry.fileLogging`, `browser.download.enterprise.telemetry.urlLogging`, `browser.policies.enterprise.telemetry.blocklistDomainBrowsed.enabled`, `browser.policies.enterprise.telemetry.blocklistDomainBrowsed.urlLogging`, `browser.safebrowsing.enterprise.telemetry.unsafeDownload.enabled`, `browser.safebrowsing.enterprise.telemetry.unsafeDownload.urlLogging`, `browser.safebrowsing.enterprise.telemetry.unsafeSiteVisit.enabled`, `browser.safebrowsing.enterprise.telemetry.unsafeSiteVisit.urlLogging`, `extensions.enterprise.telemetry.addonInstall.enabled`, `print.enterprise.telemetry.printPage.enabled`, `print.enterprise.telemetry.printPage.urlLogging`
