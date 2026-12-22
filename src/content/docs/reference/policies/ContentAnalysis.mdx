@@ -33,6 +33,13 @@ Configure Firefox to use an agent for Data Loss Prevention (DLP) that is compati
     - `PlainTextOnly`: indicates whether to only analyze the text/plain format being copied.
       If this value is false, all formats being copied will be analyzed, which some DLP agents may not expect.
       Regardless of this value, files being copied will be analyzed as usual. The default is `true`.
+    - `KeepBlockedDataForSamePage`: indicates whether Firefox keeps copied data that DLP blocked, so it can be pasted back where it was copied.
+      This is to ensure that copy and paste works, such as moving text around a document, without letting clipboard data leave a page.
+      Only pasting into the same tab while it still shows the page the data was copied from gets the preserved data, and that paste is still checked by DLP.
+      Other tabs and other applications receive a notice from the system clipboard instead of the data.
+      If the DLP agent warns about a copy, the user can choose to 'release' the data to the system clipboard.
+      If `false`, the page waits for the DLP agent's verdict and blocked data is discarded.
+      This is only available in Firefox Enterprise. The default is `true`.
   - `Download`: controls download operations.
     - `Enabled`: indicates whether download operations should use DLP. The default is false.
   - `DragAndDrop`: controls drag and drop operations for files and text.
@@ -94,6 +101,7 @@ Software\Policies\Mozilla\Firefox\ContentAnalysis\InterceptionPoints\Clipboard\E
 Software\Policies\Mozilla\Firefox\ContentAnalysis\InterceptionPoints\Clipboard\PlainTextOnly = 0x1 | 0x0
 Software\Policies\Mozilla\Firefox\ContentAnalysis\InterceptionPoints\ClipboardCopy\Enabled = 0x0 | 0x1
 Software\Policies\Mozilla\Firefox\ContentAnalysis\InterceptionPoints\ClipboardCopy\PlainTextOnly = 0x1 | 0x0
+Software\Policies\Mozilla\Firefox\ContentAnalysis\InterceptionPoints\ClipboardCopy\KeepBlockedDataForSamePage = 0x1 | 0x0
 Software\Policies\Mozilla\Firefox\ContentAnalysis\InterceptionPoints\Download\Enabled = 0x0 | 0x1
 Software\Policies\Mozilla\Firefox\ContentAnalysis\InterceptionPoints\DragAndDrop\Enabled = 0x1 | 0x0
 Software\Policies\Mozilla\Firefox\ContentAnalysis\InterceptionPoints\DragAndDrop\PlainTextOnly = 0x1 | 0x0
@@ -111,4 +119,4 @@ Software\Policies\Mozilla\Firefox\ContentAnalysis\TimeoutResult = 0x0 | 0x1 | 0x
 <PolicyCompat policy="ContentAnalysis" />
 
 **CCK2 Equivalent:** N/A\
-**Preferences Affected:** `browser.contentanalysis.agent_name`, `browser.contentanalysis.agent_timeout`, `browser.contentanalysis.allow_url_regex_list`, `browser.contentanalysis.bypass_for_same_tab_operations`, `browser.contentanalysis.client_signature`, `browser.contentanalysis.default_result`, `browser.contentanalysis.deny_url_regex_list`, `browser.contentanalysis.enabled`, `browser.contentanalysis.interception_point.clipboard.enabled`, `browser.contentanalysis.interception_point.clipboard.plain_text_only`, `browser.contentanalysis.interception_point.clipboard_copy.enabled`, `browser.contentanalysis.interception_point.clipboard_copy.plain_text_only`, `browser.contentanalysis.interception_point.download.enabled`, `browser.contentanalysis.interception_point.drag_and_drop.enabled`, `browser.contentanalysis.interception_point.drag_and_drop.plain_text_only`, `browser.contentanalysis.interception_point.file_upload.enabled`, `browser.contentanalysis.interception_point.print.enabled`, `browser.contentanalysis.is_per_user`, `browser.contentanalysis.max_connections`, `browser.contentanalysis.pipe_path_name`, `browser.contentanalysis.show_blocked_result`, `browser.contentanalysis.timeout_result`
+**Preferences Affected:** `browser.contentanalysis.agent_name`, `browser.contentanalysis.agent_timeout`, `browser.contentanalysis.allow_url_regex_list`, `browser.contentanalysis.bypass_for_same_tab_operations`, `browser.contentanalysis.client_signature`, `browser.contentanalysis.default_result`, `browser.contentanalysis.deny_url_regex_list`, `browser.contentanalysis.enabled`, `browser.contentanalysis.interception_point.clipboard.enabled`, `browser.contentanalysis.interception_point.clipboard.plain_text_only`, `browser.contentanalysis.interception_point.clipboard_copy.enabled`, `browser.contentanalysis.interception_point.clipboard_copy.keep_blocked_data_for_same_site_and_tab`, `browser.contentanalysis.interception_point.clipboard_copy.plain_text_only`, `browser.contentanalysis.interception_point.download.enabled`, `browser.contentanalysis.interception_point.drag_and_drop.enabled`, `browser.contentanalysis.interception_point.drag_and_drop.plain_text_only`, `browser.contentanalysis.interception_point.file_upload.enabled`, `browser.contentanalysis.interception_point.print.enabled`, `browser.contentanalysis.is_per_user`, `browser.contentanalysis.max_connections`, `browser.contentanalysis.pipe_path_name`, `browser.contentanalysis.show_blocked_result`, `browser.contentanalysis.timeout_result`
