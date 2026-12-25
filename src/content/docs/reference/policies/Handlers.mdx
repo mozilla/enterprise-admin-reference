@@ -26,6 +26,61 @@ Within each handler type, you specify the given mimeType/extension/scheme as a k
 
 <PolicyExample policy="Handlers" />
 
+### Open PDFs in a desktop application
+
+Use the `extensions` section to choose an application for files ending in `.pdf`.
+Set `path` to the executable installed on the managed device.
+This Windows example opens PDFs in Adobe Acrobat Reader without asking the user to choose an application.
+
+```json
+{
+  "policies": {
+    "Handlers": {
+      "extensions": {
+        "pdf": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [
+            {
+              "name": "Adobe Acrobat Reader",
+              "path": "C:\\Program Files (x86)\\Adobe\\Acrobat Reader DC\\Reader\\AcroRd32.exe"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+### Open links from a custom scheme in a web application
+
+Use the `schemes` section to handle links from a custom protocol.
+This example offers to open `web+teamcalendar:` links in a web application.
+Firefox substitutes the selected link for `%s` in the HTTPS URL.
+Replace the example URL with your organization's handler.
+
+```json
+{
+  "policies": {
+    "Handlers": {
+      "schemes": {
+        "web+teamcalendar": {
+          "action": "useHelperApp",
+          "ask": true,
+          "handlers": [
+            {
+              "name": "Team Calendar",
+              "uriTemplate": "https://calendar.example.com/open?url=%s"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
 ## Windows (GPO)
 
 Software\Policies\Mozilla\Firefox\Handlers (REG_MULTI_SZ) =
